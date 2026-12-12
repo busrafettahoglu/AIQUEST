@@ -1,0 +1,359 @@
+:root {
+  --forest: #263D32;
+  --sage: #A8BFA1;
+  --rose: #D98F9D;
+  --blush: #F4DDE2;
+  --cream: #FAF7F0;
+  --font-heading: "Bodoni Moda", Didot, "Bodoni MT", "Didot LT STD", serif;
+  --font-subhead: "Gambarino", "Iowan Old Style", Palatino, serif;
+  --font-body: "Cabinet Grotesk", "Avenir Next", "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--cream);
+  color: var(--forest);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+p { margin: 0; }
+
+h1 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-optical-sizing: auto;
+  line-height: 0.92;
+}
+
+h2,
+h3,
+blockquote {
+  font-family: var(--font-subhead);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+a { color: inherit; }
+
+a:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 3px;
+}
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  min-height: 4.75rem;
+  padding: 0 5vw;
+  background: var(--cream);
+  border-bottom: 1px solid color-mix(in srgb, var(--sage) 65%, var(--cream));
+}
+
+.brand {
+  flex: none;
+  font-family: var(--font-subhead);
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(1rem, 2.2vw, 2.15rem);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.nav a { text-decoration: none; white-space: nowrap; }
+
+.nav a[aria-current="page"] { font-weight: 700; }
+
+.home,
+.page {
+  padding: 7vh 6vw 8vh;
+}
+
+.home {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(300px, 1.15fr);
+  grid-template-areas:
+    "title flower"
+    "lede flower"
+    "actions flower";
+  align-items: center;
+  column-gap: 2vw;
+  min-height: calc(100svh - 5rem);
+}
+
+.intro { grid-area: title; }
+
+.kicker {
+  max-width: 22rem;
+  margin-bottom: 1.15rem;
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.45;
+  text-transform: uppercase;
+}
+
+.home h1 {
+  font-size: clamp(3.6rem, 5.7vw, 6.1rem);
+  max-width: 7.4em;
+}
+
+.home h1 span,
+.home h1 em { display: block; }
+
+.home h1 em {
+  color: var(--rose);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.home .lede { grid-area: lede; }
+.home .actions { grid-area: actions; }
+
+.flower {
+  grid-area: flower;
+  position: relative;
+  width: 85%;
+  justify-self: center;
+}
+
+.flower svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.bloom {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: float 8s ease-in-out infinite;
+}
+
+.foliage,
+.center,
+.petal-shape,
+.network,
+.sheen {
+  pointer-events: none;
+}
+
+.petal {
+  transform-box: view-box;
+  transform-origin: center;
+  transition: transform .7s cubic-bezier(.22, .7, .2, 1);
+  cursor: pointer;
+}
+
+.petal-sway {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: sway 9s ease-in-out infinite;
+}
+
+.petal.is-open { transform: scale(1.06); }
+
+.tones {
+  transition: filter .55s ease;
+}
+
+.petal.is-open .tones { filter: brightness(1.08) saturate(1.04); }
+
+.hit { fill: transparent; }
+
+.network {
+  opacity: 0;
+  transition: opacity .45s ease;
+}
+
+.petal.is-open .network { opacity: 1; }
+
+.net-line {
+  fill: none;
+  stroke: #8EAA92;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+}
+
+.net-dot { fill: #F7F3EA; }
+
+.petal:focus { outline: none; }
+.petal:focus-visible .petal-shape.main {
+  stroke: #A8BFA1;
+  stroke-width: 2.5;
+}
+
+.flower-tip {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(280px, 88%);
+  padding: .7rem .9rem .75rem;
+  background: color-mix(in srgb, var(--cream) 94%, white);
+  border: 1px solid var(--sage);
+  border-radius: 16px;
+  box-shadow: 0 12px 28px rgba(38, 61, 50, .08);
+  pointer-events: none;
+  text-align: center;
+}
+
+.flower-tip-title {
+  font-family: var(--font-subhead);
+  font-size: 1.35rem;
+  line-height: 1.1;
+}
+
+.flower-tip-body {
+  margin-top: .3rem;
+  font-size: .95rem;
+  line-height: 1.45;
+}
+
+.concepts {
+  max-width: 40rem;
+  margin-top: 2.75rem;
+  display: grid;
+  gap: 2.4rem;
+}
+
+.concepts h2 {
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  scroll-margin-top: 6rem;
+}
+
+.concepts p { margin-top: .55rem; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-16px); }
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-1.15deg); }
+  50% { transform: rotate(1.15deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bloom,
+  .petal-sway { animation: none; }
+  .petal,
+  .tones,
+  .network { transition: none; }
+}
+
+.lede {
+  margin-top: 1.6rem;
+  max-width: 38rem;
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.3rem;
+  border: 1.5px solid var(--forest);
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--forest);
+  color: var(--cream);
+}
+
+.btn-primary:hover {
+  background: #1c3027;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--forest);
+}
+
+.btn-secondary:hover {
+  background: var(--blush);
+}
+
+.page h1 {
+  font-family: var(--font-subhead);
+  font-size: clamp(2.6rem, 6vw, 4.25rem);
+}
+
+@media (max-width: 900px) {
+  .home {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "title"
+      "flower"
+      "lede"
+      "actions";
+    padding-top: 5vh;
+  }
+  .flower { width: min(92%, 520px); justify-self: center; }
+}
+
+@media (max-width: 800px) {
+  .bar {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.85rem 1.5rem;
+    padding: 1rem 5vw 0.85rem;
+  }
+  .nav {
+    flex: 1 0 100%;
+    flex-wrap: wrap;
+    min-width: 0;
+    justify-content: flex-start;
+    gap: 0.7rem 1.15rem;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .home h1 { font-size: clamp(3.15rem, 14vw, 4.2rem); }
+}
